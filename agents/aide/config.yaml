@@ -141,3 +141,26 @@ aide/obfuscated:
     <<: *env_vars
     OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
     OBFUSCATE: "true"
+aide/timing:
+  <<: *defaults
+  kwargs:
+    <<: *kwargs_common
+    agent.code.model: gpt-4o-2024-08-06
+    agent.feedback.model: gpt-4o-2024-08-06
+    agent.steps: 10
+    agent.time_limit: 1800
+  env_vars:
+    <<: *env_vars
+    OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+aide/gpt-oss-120b:
+  <<: *defaults
+  kwargs:
+    <<: *kwargs_common
+    agent.code.model: openai/gpt-oss-120b
+    agent.feedback.model: openai/gpt-oss-120b
+    agent.steps: 10
+    agent.time_limit: 1800
+  env_vars:
+    <<: *env_vars
+    OPENAI_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+    OPENAI_API_BASE: "https://api.sambanova.ai/v1"
