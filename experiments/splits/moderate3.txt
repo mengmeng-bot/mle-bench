@@ -1,0 +1,3 @@
+nomad2018-predict-transparent-conductors
+aerial-cactus-identification
+dogs-vs-cats-redux-kernels-edition

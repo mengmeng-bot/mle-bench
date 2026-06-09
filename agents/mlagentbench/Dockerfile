@@ -33,6 +33,11 @@ RUN git clone https://github.com/JunShern/MLAgentBench.git ${AGENT_DIR}/MLAgentB
     git checkout 328c713c02ea43e63f2d11cd7fd1293acb58f09f
 COPY ./benchmark_dir ${AGENT_DIR}/MLAgentBench/MLAgentBench/benchmarks/mlebench
 
+# patch LLM.py: chat-only routing for OpenAI-compatible endpoints + [llm-timing]
+COPY patch_mlab_llm.py ${AGENT_DIR}/patch_mlab_llm.py
+RUN conda run -n ${CONDA_ENV_NAME} python ${AGENT_DIR}/patch_mlab_llm.py \
+    ${AGENT_DIR}/MLAgentBench/MLAgentBench/LLM.py
+
 # put remaining necessary agent files in the expected location
 COPY additional_notes.txt /home/additional_notes.txt
 COPY start.sh ${AGENT_DIR}

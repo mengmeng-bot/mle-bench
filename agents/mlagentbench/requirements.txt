@@ -65,7 +65,7 @@ networkx
 
 
 #others
-cchardet
+faust-cchardet  # cchardet is abandoned & fails to build on py3.11; drop-in
 pytest
 dacite
 tenacity

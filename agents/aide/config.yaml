@@ -156,11 +156,11 @@ aide/gpt-oss-120b:
   <<: *defaults
   kwargs:
     <<: *kwargs_common
-    agent.code.model: openai/gpt-oss-120b
-    agent.feedback.model: openai/gpt-oss-120b
+    agent.code.model: gpt-oss-120b
+    agent.feedback.model: gpt-oss-120b
     agent.steps: 10
     agent.time_limit: 1800
   env_vars:
     <<: *env_vars
     OPENAI_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
-    OPENAI_API_BASE: "https://api.sambanova.ai/v1"
+    OPENAI_BASE_URL: "https://api.sambanova.ai/v1"

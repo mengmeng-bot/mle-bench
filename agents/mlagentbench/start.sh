@@ -9,6 +9,11 @@ DATA_DIR="/home/data"
 eval "$(conda shell.bash hook)" # make conda available to the shell
 conda activate agent
 
+# MLAgentBench's LLM.py reads the OpenAI key from openai_api_key.txt ("org:key")
+# at import time. Write it from the env-provided key (empty org => no org header).
+# OPENAI_API_BASE (set in config env_vars) redirects openai==0.28 to SambaNova.
+echo ":${OPENAI_API_KEY}" > "${AGENT_DIR}/MLAgentBench/openai_api_key.txt"
+
 # --------- Prep some variables
 
 # determine hardware available

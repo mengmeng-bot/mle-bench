@@ -1,0 +1,7 @@
+{
+    "mem_limit": null,
+    "shm_size": "32G",
+    "nano_cpus": 32e9,
+    "gpus": 1,
+    "runtime": "runc"
+}

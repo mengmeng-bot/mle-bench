@@ -19,3 +19,26 @@ mlagentbench:
     OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
     TIME_LIMIT_SECS: *time_limit
     STEP_LIMIT: *step_count
+
+# SambaNova MiniMax-M2.7 (OpenAI-compatible), reduced budget for profiling.
+# Mirrors aide/gpt-oss-120b: reuse OPENAI_API_KEY slot for the SN key + set
+# OPENAI_API_BASE (honored by openai==0.28). LLM.py is patched at build time
+# for chat-only routing + [llm-timing] logging.
+mlagentbench/minimax:
+  start: mlagentbench/start.sh
+  dockerfile: mlagentbench/Dockerfile
+  kwargs_type: argparse
+  kwargs:
+    llm-name: MiniMax-M2.7
+    edit-script-llm-name: MiniMax-M2.7
+    fast-llm-name: MiniMax-M2.7
+    max-steps: 10
+    agent-max-steps: 10
+    max-time: 1800
+    max-retries: 10
+    max-tokens: 8192
+  env_vars:
+    OPENAI_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+    OPENAI_API_BASE: "https://api.sambanova.ai/v1"
+    TIME_LIMIT_SECS: 1800
+    STEP_LIMIT: 10

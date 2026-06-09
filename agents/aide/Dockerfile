@@ -28,5 +28,9 @@ RUN apt-get update && apt-get install ffmpeg libsm6 libxext6  -y
 RUN conda run -n ${CONDA_ENV_NAME} pip install -r ${AGENT_DIR}/requirements.txt && \
     conda clean -afy
 
+# patch AIDE to log per-call LLM timing + token counts (req_time/in_tok/out_tok)
+COPY patch_backend_timing.py ${AGENT_DIR}/patch_backend_timing.py
+RUN conda run -n ${CONDA_ENV_NAME} python ${AGENT_DIR}/patch_backend_timing.py
+
 # put all the agent files in the expected location
 COPY . ${AGENT_DIR}
